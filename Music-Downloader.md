@@ -1,36 +1,35 @@
-# Proyecto Music Downloader
+# Microservicio Music Downloader
 
-# Proposito del proyecto
+# Propósito del microservicio
 
-El objetivo de este proyecto es desarrollar un microservicio que en principio seria consumido por una futura aplicacion web.
-Esta api permitira a los usuarios descargar canciones de youtube de forma mas rapida y sencilla, almacenando estas mismas canciones dentro del propio almacenamiento en la nube del usuario que estara descargando la musica.
+El objetivo es desarrollar un microservicio que en principio sería consumido por una futura aplicación web. Esta API permitirá a los usuarios descargar canciones de YouTube de forma más rápida y sencilla, almacenando estas mismas canciones dentro del propio almacenamiento en la nube del usuario que estará descargando la música.
 
 ## Enfoque del proyecto
 
-Este microservicio va a <u>consumir algunos microservicios (_'MS'_)</u> como `Auth MS`, `Nextcloud MS` y `Subscription MS`.
+Este microservicio va a **consumir algunos microservicios (_"MS"_)** como `Auth MS`, `Nextcloud MS` y `Subscription MS`.
 
-Cuando un usuario desee descargar una canción, se llamara al endpoint /download del microservicio "`MusicDownloader`" Este endpoint se encargara de realizar algunas validaciones previas a la ejecucion de la logica del microservicio. Algunas de las validaciones son:
+Cuando un usuario desee descargar una canción, se llamará al endpoint `/download` del microservicio `MusicDownloader`. Este endpoint se encargará de realizar algunas validaciones previas a la ejecución de la lógica del microservicio. Algunas de las validaciones son:
 
-- El usuario debe estar autenticado
-- El usuario debe tener un plan de subscripción activo
-- El usuario debe tener suficiente espacio en su almacenamiento para descargar las canciones
-- La ruta de descarga debe ser correcta
+- El usuario debe estar autenticado.
+- El usuario debe tener un plan de suscripción activo.
+- El usuario debe tener suficiente espacio en su almacenamiento para descargar las canciones.
+- La ruta de descarga debe ser correcta.
 
-Una vez todas esas validaciones pasen, se realizara la descarga de la cancion utilizando la herramienta `yt-dlp` que se encargara de descargar la cancion y almacenarla en la ruta indicada por el usuario.
+Una vez todas esas validaciones pasen, se realizará la descarga de la canción utilizando la herramienta `yt-dlp`, que se encargará de descargar la canción y almacenarla en la ruta indicada por el usuario. [Ver issue](https://github.com/luishidalgoa/CloudStorage_Project/issues/1)
 
 ## Endpoints
 
-### `{{url}}/MusicDownloader/api/v1/download`:
+### `{{url}}/MusicDownloader/api/v1/download`
 
-> Devuelve el link de la carpeta donde se almacenaron las canciones descargadas.
+> Devuelve el enlace de la carpeta donde se almacenaron las canciones descargadas.
 
-`Header`:
+**Header:**
 
-```json
-Authorization: Basic bHVpc2hpZGFsZ29hOkNvbnRyYXNlbmFFamVtcGxv
+```bash
+Authorization: Basic {{base64_username:password}}
 ```
 
-`Body`:
+**Body:**
 
 ```json
 {
@@ -38,74 +37,48 @@ Authorization: Basic bHVpc2hpZGFsZ29hOkNvbnRyYXNlbmFFamVtcGxv
     "uid": "string"
   },
   "data": {
-    "externalUrl": "https://www.youtube.com/watch?v=QH2_TGUlwu4", //Url de la cancion
-    "DirectoryPath": "/new%folder" //Ruta de descarga indicada por el usuario
+    "externalUrl": "https://www.youtube.com/watch?v=QH2_TGUlwu4", // Url de la canción
+    "DirectoryPath": "/new%folder" // Ruta de descarga indicada por el usuario
   }
 }
 ```
 
-`Errors`:
+**Errores:**
 
-- 401: Credenciales invalidas.
-- 404: El enlace de descarga no existe.
-- 1001: El usuario no tiene un plan activo
-- 1002: El usuario no tiene suficiente espacio en su almacenamiento para descargar la cancion
-- 1003: La ruta de descarga no existe
-
-# Tecnologías
-
-- Docker
-- Spring Boot
-- Java 21
-- maven
-- Git
-- Postman
-
-## Tools
-
-- IntelliJ
-
-## Plugins intellij
-
-- CodeIUM
-- Prettier
-- maven
-
-# Arquitectura del proyecto
-
-lorem hipsus
+- **401**: Credenciales inválidas.
+- **404**: El enlace de descarga no existe.
+- **1001**: El usuario no tiene un plan activo.
+- **1002**: El usuario no tiene suficiente espacio en su almacenamiento para descargar la canción.
+- **1003**: La ruta de descarga no existe.
 
 # Diagramas
-
 ## Diagrama arquitectura microservicios
 
-![Diagrama_Microservicios](https://github.com/user-attachments/assets/09874b55-c027-449c-867e-2b9c1e11b6e8)
-
+![Diagrama](../Diagrama_Microservicios.png)
 
 ## Diagrama de secuencia
 
-![Diagrama_secuencia](https://github.com/user-attachments/assets/de0695a1-9c6b-45b4-ad27-ca9e204640b0)
-
+![Diagrama](./Diagrama_secuencia.png)
 
 # Microservicios consumidos
 
-## **Auth microservice**:
+## **Auth microservice:**
 
-### `{{url}}/auth/api/v1/me`:
+### `{{url}}/auth/api/v1/me`
 
-`descripción`:
+**Descripción:**
 
 > Obtiene la información del usuario autenticado.
 
-`Method`: GET
+**Method:** GET
 
-`Header`:
+**Header:**
 
-```json
-Authorization: Basic bHVpc2hpZGFsZ29hOkNvbnRyYXNlbmFFamVtcGxv
+```bash
+Authorization: Basic {{base64_username:password}}
 ```
 
-`Response`:`
+**Response:**
 
 ```json
 {
@@ -119,122 +92,124 @@ Authorization: Basic bHVpc2hpZGFsZ29hOkNvbnRyYXNlbmFFamVtcGxv
 
 ### `{{url}}/auth/api/v1/verify-token`
 
-`descripción`:
+**Descripción:**
 
-> Verifica si el token es valido.
+> Verifica si el token es válido.
 
-`Header`:
+**Header:**
 
-```json
-Authorization: Basic bHVpc2hpZGFsZ29hOkNvbnRyYXNlbmFFamVtcGxv
+```bash
+Authorization: Basic {{base64_username:password}}
 ```
 
-`Response`:
+**Response:**
 
 ```json
 true
 ```
 
-## NextCloud
+## **NextCloud**
 
-### `/nextcloud/api/v1/directory-list`:
+### `/nextcloud/api/v1/directory-list`
 
-`Descripción`:
+**Descripción:**
 
-> Devuelve los elementos hijos dentro del directorio indicado del usuarío dueño del token.
+> Devuelve los elementos hijos dentro del directorio indicado del usuario dueño del token.
 
-`Header`:
+**Header:**
 
-```json
-Authorization: Basic bHVpc2hpZGFsZ29hOkNvbnRyYXNlbmFFamVtcGxv
+```bash
+Authorization: Basic {{base64_username:password}}
 ```
 
-```json
-    "user": {
-        "uid": "string"
-    },
-    "path": "/" //Indica el directorio raiz del usuario
-```
-
-`Response`:
+**Body:**
 
 ```json
 {
-    [
-        {
+    "user": {
+        "uid": "string"
+    },
+    "path": "/" // Indica el directorio raíz del usuario
+}
+```
+
+**Response:**
+
+```json
+[
+    {
         "href": "/nextcloud/remote.php/dav/files/luishidalgoa/",
         "propstat": {
-          "prop": {
-            "getlastmodified": "Wed, 11 Dec 2024 15:27:54 GMT",
-            "resourcetype": {
-              "collection": {}
+            "prop": {
+                "getlastmodified": "Wed, 11 Dec 2024 15:27:54 GMT",
+                "resourcetype": {
+                    "collection": {}
+                },
+                "quota-used-bytes": 365435363,
+                "quota-available-bytes": 214382929437,
+                "getetag": "\"6759af7a33f89\""
             },
-            "quota-used-bytes": 365435363,
-            "quota-available-bytes": 214382929437,
-            "getetag": "\"6759af7a33f89\""
-          },
-          "status": "HTTP/1.1 200 OK"
+            "status": "HTTP/1.1 200 OK"
         }
-      },
-      {
+    },
+    {
         "href": "/nextcloud/remote.php/dav/files/luishidalgoa/Arquitectura.excalidraw",
         "propstat": {
-          "prop": {
-            "getlastmodified": "Wed, 04 Dec 2024 23:04:44 GMT",
-            "getcontentlength": 197240,
-            "resourcetype": {},
-            "getetag": "\"7704b908aa6f925fb31a67f700401aac\"",
-            "getcontenttype": "application/vnd.excalidraw+json"
-          },
-          "status": "HTTP/1.1 200 OK"
+            "prop": {
+                "getlastmodified": "Wed, 04 Dec 2024 23:04:44 GMT",
+                "getcontentlength": 197240,
+                "resourcetype": {},
+                "getetag": "\"7704b908aa6f925fb31a67f700401aac\"",
+                "getcontenttype": "application/vnd.excalidraw+json"
+            },
+            "status": "HTTP/1.1 200 OK"
         }
-      },
-      {
+    },
+    {
         "href": "/nextcloud/remote.php/dav/files/luishidalgoa/Nueva%20carpeta/",
         "propstat": {
-          "prop": {
-            "getlastmodified": "Wed, 11 Dec 2024 09:48:13 GMT",
-            "resourcetype": {
-              "collection": {}
+            "prop": {
+                "getlastmodified": "Wed, 11 Dec 2024 09:48:13 GMT",
+                "resourcetype": {
+                    "collection": {}
+                },
+                "quota-used-bytes": 1678,
+                "quota-available-bytes": 214382929437,
+                "getetag": "\"67595fdd6cb14\""
             },
-            "quota-used-bytes": 1678,
-            "quota-available-bytes": 214382929437,
-            "getetag": "\"67595fdd6cb14\""
-          },
-          "status": "HTTP/1.1 200 OK"
+            "status": "HTTP/1.1 200 OK"
         }
-      }
-    ]
-}
+    }
+]
 ```
 
 ---
 
-### `/nextcloud/api/v1/downloadCheck`:
+### `{{url}}/nextcloud/api/v1/downloadCheck`
 
-`descripción`:
+**Descripción:**
 
-> Verifica si la ruta de descarga indicada es correcta y si hay suficiente espacio disponible en el almacenamiento del usuario. devolviendo un true o false en base a si hay o no suficiente espacio y si la ruta es correcta.
+> Verifica si la ruta de descarga indicada es correcta y si hay suficiente espacio disponible en el almacenamiento del usuario, devolviendo `true` o `false` en base a si hay o no suficiente espacio y si la ruta es correcta.
 
-`Header`:
+**Header:**
 
-```json
-Authorization: Basic bHVpc2hpZGFsZ29hOkNvbnRyYXNlbmFFamVtcGxv
+```bash
+Authorization: Basic {{base64_username:password}}
 ```
 
-`Body`:
+**Body:**
 
 ```json
 {
     "user": {
         "uid": "string"
     },
-    "path": "/new%folder" //Ruta de descarga indicada por el usuario
-    "size": 4194304 //tamaño en bytes del archivo
+    "path": "/new%folder", // Ruta de descarga indicada por el usuario
+    "size": 4194304 // Tamaño en bytes del archivo
 }
 ```
 
-`Response`:
+**Response:**
 
 ```json
 {
@@ -242,9 +217,10 @@ Authorization: Basic bHVpc2hpZGFsZ29hOkNvbnRyYXNlbmFFamVtcGxv
 }
 ```
 
-`Errors`:
+**Errores:**
 
-- 1002: Almacenamiento insuficiente
-- 1003: Ruta de descarga incorrecta
+- **1002**: Almacenamiento insuficiente.
+- **1003**: Ruta de descarga incorrecta.
 
 ---
+
