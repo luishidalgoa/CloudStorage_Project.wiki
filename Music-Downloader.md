@@ -52,13 +52,9 @@ Authorization: Basic {{base64_username:password}}
 - **1003**: La ruta de descarga no existe.
 
 # Diagramas
-## Diagrama arquitectura microservicios
-
-![Diagrama](../Diagrama_Microservicios.png)
-
 ## Diagrama de secuencia
 
-![Diagrama](./Diagrama_secuencia.png)
+![Diagrama_secuencia](https://github.com/user-attachments/assets/5a7fc1e6-8549-4e64-b03b-2ac73d256cfc)
 
 # Microservicios consumidos
 
