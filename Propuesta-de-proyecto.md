@@ -7,7 +7,7 @@ Un enfoque que deseamos darle a este proyecto es ofrecerla la comodidad al usuar
 # Diagramas
 ## Diagrama arquitectura microservicios
 
-![Diagrama](./Arquitectura/Diagrama_Microservicios.png)
+![Diagrama_Microservicios](https://github.com/user-attachments/assets/89c03ecf-74ae-4151-941d-8370cd62edda)
 
 # Arquitectura del proyecto
 ### Reglas de trabajo:
