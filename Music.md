@@ -3,10 +3,14 @@
 ## Diagramas
 ### Diagrama arquitectura microservicios
 
-![Diagrama](../Arquitectura/Diagrama_Microservicios.png)
+![Diagrama_Microservicios](https://github.com/user-attachments/assets/f51a8f4a-e880-4609-8c36-ef5a54428e39)
 
 ### Diagrama de secuencia
-![Diagrama](./Diagrama_secuencia.png)
+![Diagrama_secuencia](https://github.com/user-attachments/assets/26562717-12eb-4490-9b34-90c100e2540e)
+
+### Diagrama de clases
+![Diagrama_UML](https://github.com/user-attachments/assets/ac512eba-4498-40c5-af3e-2b5f4ea7ad65)
+
 
 ## Propósito del microservicio
 
