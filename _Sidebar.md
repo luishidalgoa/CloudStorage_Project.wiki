@@ -4,7 +4,7 @@
 - [Propuesta de proyecto](Home)
 
 ## 💶 Negocio
-- [D.A.F.O](Dafo)
+- [D.A.F.O](D.A.F.O)
 - [Cuotas 🪙](Tiers)
 
 ## 🛠️ Desarrollo
