@@ -10,8 +10,8 @@
 ## 🛠️ Desarrollo
 ### Arquitectura
  - [Hardware](Arquitectura#hardware)
- - [Almacenamiento](Arquitectura-Almacenamiento)
+ - [Almacenamiento](Arquitectura#almacenamiento)
 ### Entorno de desarrollo
- - [Instalación WorkSpace](Instalacion-Workspace)
+ - [Instalación WorkSpace](Instalación-WorkSpace)
 ### ⚙️ Microservicios
  - [Music](Music-Service)
