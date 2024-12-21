@@ -8,6 +8,9 @@
 - [Cuotas 🪙](Tiers)
 
 ## 🛠️ Desarrollo
+### Arquitectura
+ - [Hardware](Arquitectura#hardware)
+ - [Almacenamiento](Arquitectura-Almacenamiento)
 ### Entorno de desarrollo
  - [Instalación WorkSpace](Instalacion-Workspace)
 ### ⚙️ Microservicios
